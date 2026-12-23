@@ -23,4 +23,4 @@ Supplier quotes arrive as PDFs and photos in many layouts. Reading them with a l
 
 - A malformed answer costs at most one extra call and never reaches the database.
 - Self-reported confidence can be wrong in both directions. The review screen still shows every field, so a person can correct unflagged values too.
-- No recordings or eval numbers exist yet, because no API key was available while this was built. The response schema has not been checked against the live API. The README marks these as pending.
+- Update: this decision was written before any recordings existed. The 12 samples have since been recorded from the live API, and each response passed validation on the first attempt. The eval scored 306 of 307 fields correct. The one wrong value was rated 99% confident and no recorded field fell below 0.8, so the flag in point 4 did not catch it. The results are in `evals/results.md`.

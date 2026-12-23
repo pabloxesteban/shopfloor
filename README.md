@@ -105,7 +105,7 @@ GEMINI_API_KEY=... pnpm ai:record
 
 `pnpm ai:eval --recorded` scores the saved recordings against the ground truth for each sample (numbers compared after rounding to cents, text after normalizing case, accents and punctuation). Result: **99.7% of 307 fields correct across the 12 sample quotes** (306 of 307).
 
-The one miss is a real model error. On the long Vidriería Tres Lomas quote, the model returned the supplier name as "Vidrier%C3%A1 Tres Lomas", with the accent written as URL-encoded characters, and still rated it 99% confident. That is why the review screen shows every extracted value for a person to compare, and not only the low-confidence ones. Per-field accuracy and every failure are in `evals/results.md`. `pnpm ai:eval` runs the same scoring against the live API when a key is set.
+The one miss is a real model error. On the long Vidriería Tres Lomas quote, the model returned the supplier name as "Vidrier%C3%A1 Tres Lomas", with the accent written as URL-encoded characters, and still rated it 99% confident. The review screen already showed every extracted value for a person to compare, and this miss confirmed why it has to. It is also a gap in the current check: no recorded field came back under 0.8, so none was flagged, and a person can still import a wrong value without having to confirm it. A next step would be to compare supplier names against a known list. Per-field accuracy and every failure are in `evals/results.md`. `pnpm ai:eval` runs the same scoring against the live API when a key is set.
 
 ## Running locally
 
